@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import com.evanpratama0137.aplikasikus.R
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -23,6 +25,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.res.ResourcesCompat
@@ -70,5 +73,13 @@ fun WelcomeScreen(
             text = stringResource(appName),
             fontSize = 32.sp
         )
+        Text(
+            text = stringResource(R.string.login_intro),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(16.dp, 72.dp, 16.dp, 16.dp)
+        )
+        Button(onClick = { }) {
+            Text(text = stringResource(R.string.login))
+        }
     }
 }
