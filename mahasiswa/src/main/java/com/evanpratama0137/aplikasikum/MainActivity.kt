@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.evanpratama0137.aplikasikum.ui.theme.AplikasikuTheme
+import com.evanpratama0137.aplikasikus.ui.WelcomeScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +21,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             AplikasikuTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
+                    WelcomeScreen(
+                        appLogo = R.mipmap.ic_launcher,
+                        appName = R.string.app_name,
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
         }
@@ -29,8 +34,11 @@ class MainActivity : ComponentActivity() {
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun MahasiswaAppPreview() {
     AplikasikuTheme {
-        Greeting("Android")
+        WelcomeScreen(
+            appLogo = R.mipmap.ic_launcher,
+            appName = R.string.app_name
+        )
     }
 }
